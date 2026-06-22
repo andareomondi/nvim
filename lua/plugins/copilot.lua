@@ -1,38 +1,31 @@
 return {
   "github/copilot.vim",
-  lazy = false, -- Load at startup
+  lazy = false,
   config = function()
-    -- Disable default tab mapping
     vim.g.copilot_no_tab_map = true
     vim.g.copilot_assume_mapped = true
     vim.g.copilot_tab_fallback = ""
-    
-    -- Accept suggestion with Tab key
-    vim.api.nvim_set_keymap("i", "<Tab>", 'copilot#Accept("<CR>")', {
-      expr = true,
-      silent = true,
-      noremap = true,
-    })
-               
-    -- Next suggestion
-    vim.api.nvim_set_keymap("i", "<M-]>", 'copilot#Next()', {
-      expr = true,
-      silent = true,
-      noremap = true,
-    })
-    
-    -- Previous suggestion  
-    vim.api.nvim_set_keymap("i", "<M-[>", 'copilot#Previous()', {
-      expr = true,
-      silent = true,
-      noremap = true,
-    })
-    
-    -- Dismiss suggestion
-    vim.api.nvim_set_keymap("i", "<C-]>", 'copilot#Dismiss()', {
-      expr = true,
-      silent = true,
-      noremap = true,
-    })
-  end
+    vim.keymap.set("i", "<Tab>", function()
+      local cmp = require("cmp")
+      if cmp.visible() then
+        cmp.confirm({ select = true })
+      else
+        local copilot = vim.fn["copilot#Accept"]("")
+        if copilot ~= "" then
+          vim.api.nvim_feedkeys(copilot, "i", true)
+        else
+          vim.api.nvim_feedkeys("\t", "n", false)
+        end
+      end
+    end, { silent = true, expr = false })
+    vim.keymap.set("i", "<M-]>", function()
+      vim.fn["copilot#Next"]()
+    end, { silent = true })
+    vim.keymap.set("i", "<M-[>", function()
+      vim.fn["copilot#Previous"]()
+    end, { silent = true })
+    vim.keymap.set("i", "<C-]>", function()
+      vim.fn["copilot#Dismiss"]()
+    end, { silent = true })
+  end,
 }

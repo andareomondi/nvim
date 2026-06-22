@@ -1,27 +1,18 @@
-return {
-  -- Default format-on-save
-  format_on_save = {
-    timeout_ms = 500,  -- Save delay
-    lsp_fallback = true,  -- Fallback to LSP if no formatter
-  },
-  -- Formatter configurations
+local options = {
   formatters_by_ft = {
     lua = { "stylua" },
-    python = { "black" },
-    javascript = { "prettier"  },
-    dart = { "dart_format" },
-    -- htmldjango = { "prettier" },
-    html = { "prettier" },
     css = { "prettier" },
-    java = { "prettier" },
+    html = { "prettier" },
+    python = { "prettier " },
+    javascript = { "prettier" },
+    typescript = { "prettier" },
+    typescriptreact = { "prettier" },
   },
-  -- Custom formatters (optional)
-  formatters = {
-    dart_format = {
-      command = "dart",
-      args = { "format" },
-      stdin = true,
-    },
+
+  format_on_save = {
+    timeout_ms = 500,
+    lsp_fallback = true,
   },
 }
 
+return options

@@ -1,11 +1,10 @@
 require "nvchad.options"
 
--- add yours here!
 
 local o = vim.o
-o.cursorlineopt ='both' -- to enable cursorline!
+o.cursorlineopt ='both'
 o.relativenumber = true
-o.scrolloff = 5
+o.scrolloff = 10
 
 o.mouse = "a"
 o.clipboard = "unnamedplus"
