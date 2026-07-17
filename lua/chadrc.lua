@@ -1,7 +1,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "monekai",
+	theme = "doomchad",
   -- transparency = true,
 
 	hl_override = {
