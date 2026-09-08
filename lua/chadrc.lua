@@ -1,13 +1,13 @@
 local M = {}
 
 M.base46 = {
-	theme = "doomchad",
+  theme = "catppuccin",
   -- transparency = true,
 
-	hl_override = {
-		Comment = { italic = true },
-		["@comment"] = { italic = true },
-	},
+  hl_override = {
+    Comment = { italic = true },
+    ["@comment"] = { italic = true },
+  },
 }
 
 M.nvdash = {
@@ -26,9 +26,9 @@ M.nvdash = {
 }
 
 M.ui = {
-      tabufline = {
-         lazyload = false
-     }
+  tabufline = {
+    lazyload = false,
+  },
 }
 
 return M
