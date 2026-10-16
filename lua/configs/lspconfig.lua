@@ -68,6 +68,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end, opts)
   end,
 })
-
-local servers = { "html", "cssls", "pyright", "lua-language-server", "typescript-language-server", "dartls" }
+-- install these via Mason Command
+local servers = { "html", "cssls", "python-lsp-server", "tailwindcss-language-server", "django-template-lsp", "django-language-server", "lua-language-server", "typescript-language-server", "dartls" }
 vim.lsp.enable(servers)

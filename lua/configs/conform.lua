@@ -4,13 +4,14 @@ local options = {
     css = { "prettier" },
     html = { "prettier" },
     python = { "prettier " },
+    htmldjango = { "djlint" },
     javascript = { "prettier" },
     typescript = { "prettier" },
     typescriptreact = { "prettier" },
   },
 
   format_on_save = {
-    timeout_ms = 500,
+    timeout_ms = 1000,
     lsp_fallback = true,
   },
 }
