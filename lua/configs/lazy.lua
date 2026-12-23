@@ -1,5 +1,7 @@
 return {
   defaults = { lazy = true },
+  -- No plugin needs luarocks here; disabling it removes the hererocks errors from :checkhealth.
+  rocks = { enabled = false },
   install = { colorscheme = { "nvchad" } },
 
   ui = {

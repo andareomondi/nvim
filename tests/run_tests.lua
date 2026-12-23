@@ -92,6 +92,10 @@ check("ctrl+click definition mapped", buf_map(buf, "n", "<C-LeftMouse>"))
 check("hover-on-rest autocmd registered", #vim.api.nvim_get_autocmds({ event = "CursorHold", group = "UserConfig" }) > 0)
 check("word highlight autocmd registered", #vim.api.nvim_get_autocmds({ event = "CursorHold", group = "LspWordHighlight" .. buf }) > 0)
 
+-- ── 2c. Image support config
+check("image plugin spec present", require("lazy.core.config").plugins["image.nvim"] ~= nil)
+check("luarocks disabled in lazy config", require("configs.lazy").rocks.enabled == false)
+
 -- ── 2a. Debugger keybinds ──────────────────────────────────────────────────
 for _, lhs in ipairs({ "<F5>", "<F10>", "<F11>", "<F12>", "<leader>db", "<leader>dr", "<leader>du" }) do
   check("debug keymap " .. lhs, map_exists("n", lhs))
