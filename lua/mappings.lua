@@ -4,7 +4,7 @@ local map = vim.keymap.set
 
 -- ── Original keybinds (unchanged) ──────────────────────────────────────────
 map("n", ";", ":", { desc = "CMD enter command mode" })
-map("i", "jk", "<ESC>")
+map("i", "jk", "<ESC>", { desc = "Editor leave insert mode with jk" })
 
 -- <leader>rc: remove comments. Uses the parser, so "#" or "//" inside strings and URLs are kept.
 map("n", "<leader>rc", function()

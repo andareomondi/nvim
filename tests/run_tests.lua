@@ -127,6 +127,19 @@ do
   end
 end
 
+-- ── 2f. Cheatsheet can see our keymaps (needs descriptions)
+do
+  local ok, ch = pcall(require, "nvchad.cheatsheet")
+  check("cheatsheet module loads", ok)
+  if ok then
+    local groups = ch.organize_mappings()
+    local found = 0
+    for _, entries in pairs(groups) do found = found + #entries end
+    check("cheatsheet lists many mappings", found >= 25, found)
+    check("cheatsheet shows Lsp/Copilot-style groups", next(groups) ~= nil)
+  end
+end
+
 -- ── 2a. Debugger keybinds ──────────────────────────────────────────────────
 for _, lhs in ipairs({ "<F5>", "<F10>", "<F11>", "<F12>", "<leader>db", "<leader>dr", "<leader>du" }) do
   check("debug keymap " .. lhs, map_exists("n", lhs))

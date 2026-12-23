@@ -51,7 +51,18 @@ autocmd("CursorHold", {
     if #vim.diagnostic.get(ev.buf, { lnum = row }) > 0 then
       vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })
     elseif #vim.lsp.get_clients({ bufnr = ev.buf, method = "textDocument/hover" }) > 0 then
-      vim.lsp.buf.hover({ focusable = false, border = "rounded" })
+      -- Ask the server first and only open the popup when it has something to say.
+      local buf, win = ev.buf, vim.api.nvim_get_current_win()
+      local clients = vim.lsp.get_clients({ bufnr = buf, method = "textDocument/hover" })
+      local params = vim.lsp.util.make_position_params(win, clients[1].offset_encoding)
+      vim.lsp.buf_request(buf, "textDocument/hover", params, function(err, result)
+        if err or not result or not result.contents then return end
+        if vim.api.nvim_get_current_buf() ~= buf or vim.fn.mode() ~= "n" then return end
+        local lines = vim.lsp.util.convert_input_to_markdown_lines(result.contents)
+        lines = vim.tbl_filter(function(l) return vim.trim(l) ~= "" end, lines)
+        if #lines == 0 then return end
+        vim.lsp.util.open_floating_preview(lines, "markdown", { focusable = false, border = "rounded" })
+      end)
     end
   end,
 })

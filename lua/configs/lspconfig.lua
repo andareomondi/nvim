@@ -4,7 +4,7 @@ require("nvchad.configs.lspconfig").defaults()
 -- Existing bindings are kept exactly as they were; new ones are additive.
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
-    local opts = { buffer = args.buf, silent = true }
+    local function o(desc) return { buffer = args.buf, silent = true, desc = desc } end
     local client = vim.lsp.get_client_by_id(args.data.client_id)
 
     -- Big files: detach LSP, it costs far more than it helps there.
@@ -18,21 +18,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return
     end
 
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-    vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, o("LSP Go to definition"))
+    vim.keymap.set("n", "gD", vim.lsp.buf.declaration, o("LSP Go to declaration"))
+    vim.keymap.set("n", "gi", vim.lsp.buf.implementation, o("LSP Go to implementation"))
+    vim.keymap.set("n", "gr", vim.lsp.buf.references, o("LSP Find references"))
 
-    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-    vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, o("LSP Show documentation"))
+    vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, o("LSP Go to type definition"))
 
-    vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-    vim.keymap.set("v", "<leader>ca", vim.lsp.buf.code_action, opts)
-    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+    vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, o("LSP Code action"))
+    vim.keymap.set("v", "<leader>ca", vim.lsp.buf.code_action, o("LSP Code action on selection"))
+    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, o("LSP Rename symbol"))
 
-    vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, opts)
-    vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts)
-    vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
+    vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, o("LSP Previous problem"))
+    vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, o("LSP Next problem"))
+    vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, o("LSP Show problem here"))
 
     -- Ctrl+click goes to definition, like VS Code.
     vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>",
@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
       vim.keymap.set("n", "<leader>uh", function()
         vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
-      end, opts)
+      end, o("LSP Toggle inlay hints"))
     end
   end,
 })
@@ -96,14 +96,14 @@ vim.api.nvim_create_autocmd("FileType", {
         context = { only = { "source.organizeImports" } },
         apply = true,
       })
-    end, opts)
+    end, vim.tbl_extend("force", opts, { desc = "Dart Organize imports" }))
 
     vim.keymap.set("n", "<leader>fa", function()
       vim.lsp.buf.code_action({
         context = { only = { "source.fixAll" } },
         apply = true,
       })
-    end, opts)
+    end, vim.tbl_extend("force", opts, { desc = "Dart Fix all issues" }))
   end,
 })
 

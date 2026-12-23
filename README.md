@@ -10,6 +10,8 @@
 
 # Editor setup (this fork)
 
+Full keybinding reference: [docs/KEYBINDS.md](docs/KEYBINDS.md)
+
 ## New keybinds (existing ones are unchanged)
 - `<leader>cf` format buffer or selection; `<leader>tf` / `<leader>tF` toggle format-on-save (global / buffer)
 - `<leader>uh` toggle inlay hints; `<leader>rc` remove comments (treesitter-aware, strings are kept)

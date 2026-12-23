@@ -17,15 +17,15 @@ return {
           vim.api.nvim_feedkeys("\t", "n", false)
         end
       end
-    end, { silent = true, expr = false })
+    end, { silent = true, expr = false, desc = "Copilot Accept or complete" })
     vim.keymap.set("i", "<M-]>", function()
       vim.fn["copilot#Next"]()
-    end, { silent = true })
+    end, { silent = true, desc = "Copilot Next suggestion" })
     vim.keymap.set("i", "<M-[>", function()
       vim.fn["copilot#Previous"]()
-    end, { silent = true })
+    end, { silent = true, desc = "Copilot Previous suggestion" })
     vim.keymap.set("i", "<C-]>", function()
       vim.fn["copilot#Dismiss"]()
-    end, { silent = true })
+    end, { silent = true, desc = "Copilot Dismiss suggestion" })
   end,
 }
