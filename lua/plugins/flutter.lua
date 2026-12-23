@@ -2,6 +2,8 @@ return {
   {
     "akinsho/flutter-tools.nvim",
     ft = "dart",
+    -- Only load with a Flutter SDK on PATH; otherwise it errors on every .dart buffer.
+    cond = function() return vim.fn.executable("flutter") == 1 end,
     dependencies = {
       "nvim-lua/plenary.nvim",
       "stevearc/dressing.nvim",

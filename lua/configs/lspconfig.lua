@@ -1,8 +1,22 @@
 require("nvchad.configs.lspconfig").defaults()
 
+-- Keymaps attached to every buffer that gets an LSP client.
+-- Existing bindings are kept exactly as they were; new ones are additive.
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local opts = { buffer = args.buf, silent = true }
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+
+    -- Big files: detach LSP, it costs far more than it helps there.
+    if vim.b[args.buf].bigfile then
+      -- Detach after this LspAttach handler returns; detaching inside it trips Neovim's change tracking.
+      vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(args.buf) then
+          pcall(vim.lsp.buf_detach_client, args.buf, args.data.client_id)
+        end
+      end)
+      return
+    end
 
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
@@ -19,9 +33,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, opts)
     vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts)
     vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
+
+    -- New: inlay hints toggle (<leader>uh), when the server supports them.
+    if client and client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
+      vim.keymap.set("n", "<leader>uh", function()
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
+      end, opts)
+    end
   end,
 })
 
+-- Dart: custom config kept from the original setup.
 vim.lsp.config.dartls = {
   cmd = { "dart", "language-server", "--protocol=lsp" },
   filetypes = { "dart" },
@@ -68,6 +91,23 @@ vim.api.nvim_create_autocmd("FileType", {
     end, opts)
   end,
 })
--- install these via Mason Command
-local servers = { "html", "cssls", "python-lsp-server", "tailwindcss-language-server", "django-template-lsp", "django-language-server", "lua-language-server", "typescript-language-server", "dartls" }
+
+-- Server names are nvim-lspconfig names (see `:h lspconfig-all`), NOT Mason package names.
+-- Install the binaries with :Mason (or put them on PATH). Missing binaries are skipped silently.
+local servers = {
+  "lua_ls",          -- lua-language-server
+  "pyright",         -- python (types, imports)
+  "ts_ls",           -- javascript / typescript (typescript-language-server)
+  "html",
+  "cssls",
+  "tailwindcss",     -- tailwindcss-language-server
+  "djlsp",           -- django template language server
+  "dartls",          -- dart (also used by flutter-tools)
+  "gopls",           -- go
+  "rust_analyzer",   -- rust
+  "clangd",          -- c / c++
+  "bashls",          -- bash / sh
+  "jsonls",          -- json
+  "yamlls",          -- yaml
+}
 vim.lsp.enable(servers)
