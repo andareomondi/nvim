@@ -34,6 +34,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, opts)
     vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
 
+    -- Ctrl+click goes to definition, like VS Code.
+    vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>",
+      { buffer = args.buf, silent = true, desc = "Go to definition (Ctrl+click)" })
+
+    -- Highlight other occurrences of the word under the cursor, like VS Code.
+    if client and client:supports_method("textDocument/documentHighlight") then
+      local hl = vim.api.nvim_create_augroup("LspWordHighlight" .. args.buf, { clear = true })
+      vim.api.nvim_create_autocmd("CursorHold", {
+        group = hl, buffer = args.buf, callback = vim.lsp.buf.document_highlight,
+      })
+      vim.api.nvim_create_autocmd("CursorMoved", {
+        group = hl, buffer = args.buf, callback = vim.lsp.buf.clear_references,
+      })
+    end
+
     -- New: inlay hints toggle (<leader>uh), when the server supports them.
     if client and client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })

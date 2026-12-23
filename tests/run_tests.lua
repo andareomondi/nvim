@@ -87,6 +87,11 @@ for _, lhs in ipairs({ "<Tab>", "<M-]>", "<M-[>", "<C-]>" }) do
   check("copilot insert keymap " .. lhs, map_exists("i", lhs))
 end
 
+-- ── 2b. Hover, word highlight and Ctrl+click (checked on the Python buffer with pyright attached)
+check("ctrl+click definition mapped", buf_map(buf, "n", "<C-LeftMouse>"))
+check("hover-on-rest autocmd registered", #vim.api.nvim_get_autocmds({ event = "CursorHold", group = "UserConfig" }) > 0)
+check("word highlight autocmd registered", #vim.api.nvim_get_autocmds({ event = "CursorHold", group = "LspWordHighlight" .. buf }) > 0)
+
 -- ── 2a. Debugger keybinds ──────────────────────────────────────────────────
 for _, lhs in ipairs({ "<F5>", "<F10>", "<F11>", "<F12>", "<leader>db", "<leader>dr", "<leader>du" }) do
   check("debug keymap " .. lhs, map_exists("n", lhs))

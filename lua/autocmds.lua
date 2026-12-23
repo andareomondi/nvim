@@ -41,12 +41,18 @@ autocmd("BufReadPost", {
   end,
 })
 
--- Show the diagnostic under the cursor after a short pause (no keypress needed).
+-- Like VS Code's hover-on-rest: after a short pause, show the diagnostic under the cursor if there is one,
+-- otherwise the symbol's documentation from the language server. Never steals focus.
 autocmd("CursorHold", {
   group = augroup,
-  callback = function()
-    if vim.b.bigfile then return end
-    vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })
+  callback = function(ev)
+    if vim.b[ev.buf].bigfile or vim.fn.mode() ~= "n" then return end
+    local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+    if #vim.diagnostic.get(ev.buf, { lnum = row }) > 0 then
+      vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })
+    elseif #vim.lsp.get_clients({ bufnr = ev.buf, method = "textDocument/hover" }) > 0 then
+      vim.lsp.buf.hover({ focusable = false, border = "rounded" })
+    end
   end,
 })
 
