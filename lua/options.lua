@@ -19,7 +19,7 @@ o.confirm = true
 o.inccommand = "split"
 
 -- Responsiveness
-o.updatetime = 250
+o.updatetime = 5000 -- hover, word highlight and diagnostic popups wait 5s after the cursor stops
 o.timeoutlen = 400
 
 -- Folding by syntax tree (falls back to manual on big files, see autocmds.lua)

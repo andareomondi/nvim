@@ -215,7 +215,7 @@ vim.cmd("bdelete!")
 -- ── 7. Options ──────────────────────────────────────────────────────────────
 check("option undofile", vim.o.undofile == true)
 check("option foldmethod is treesitter expr", vim.o.foldmethod == "expr")
-check("option updatetime lowered", vim.o.updatetime == 250)
+check("option updatetime is 5s", vim.o.updatetime == 5000)
 
 -- ── 8. Startup is clean ─────────────────────────────────────────────────────
 local msgs = vim.api.nvim_exec2("messages", { output = true }).output
