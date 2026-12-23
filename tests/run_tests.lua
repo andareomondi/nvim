@@ -96,6 +96,23 @@ check("word highlight autocmd registered", #vim.api.nvim_get_autocmds({ event = 
 check("image plugin spec present", require("lazy.core.config").plugins["image.nvim"] ~= nil)
 check("luarocks disabled in lazy config", require("configs.lazy").rocks.enabled == false)
 
+-- ── 2d. Navigation plugins: specs and keys present
+do
+  local nav = require("plugins.navigation")
+  local names = {}
+  for _, spec in ipairs(nav) do names[spec[1]] = spec end
+  check("breadcrumbs plugin (barbecue)", names["utilyre/barbecue.nvim"] ~= nil)
+  check("peek plugin (goto-preview)", names["rmagatti/goto-preview"] ~= nil)
+  check("sticky scroll plugin", names["nvim-treesitter/nvim-treesitter-context"] ~= nil)
+  check("trouble plugin", names["folke/trouble.nvim"] ~= nil)
+  local function has_key(spec, lhs)
+    for _, k in ipairs(spec.keys or {}) do if k[1] == lhs then return true end end
+    return false
+  end
+  check("peek definition key <leader>pd", has_key(names["rmagatti/goto-preview"], "<leader>pd"))
+  check("problems key <leader>xx", has_key(names["folke/trouble.nvim"], "<leader>xx"))
+end
+
 -- ── 2a. Debugger keybinds ──────────────────────────────────────────────────
 for _, lhs in ipairs({ "<F5>", "<F10>", "<F11>", "<F12>", "<leader>db", "<leader>dr", "<leader>du" }) do
   check("debug keymap " .. lhs, map_exists("n", lhs))
