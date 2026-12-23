@@ -60,6 +60,7 @@ return {
   { import = "plugins.dap" },
   { import = "plugins.image" },
   { import = "plugins.navigation" },
+  { import = "plugins.files" },
   {
     "dart-lang/dart-vim-plugin"
   },

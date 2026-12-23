@@ -113,6 +113,20 @@ do
   check("problems key <leader>xx", has_key(names["folke/trouble.nvim"], "<leader>xx"))
 end
 
+-- ── 2e. Hidden and gitignored files are visible
+do
+  local files = require("plugins.files")
+  local tree
+  for _, spec in ipairs(files) do if spec[1] == "nvim-tree/nvim-tree.lua" then tree = spec end end
+  check("file tree shows gitignored files", tree ~= nil and tree.opts ~= nil)
+  if tree then
+    local ok, conf = pcall(tree.opts)
+    check("file tree config builds", ok)
+    check("file tree git_ignored filter off", ok and conf.filters.git_ignored == false)
+    check("file tree dotfiles filter off", ok and conf.filters.dotfiles == false)
+  end
+end
+
 -- ── 2a. Debugger keybinds ──────────────────────────────────────────────────
 for _, lhs in ipairs({ "<F5>", "<F10>", "<F11>", "<F12>", "<leader>db", "<leader>dr", "<leader>du" }) do
   check("debug keymap " .. lhs, map_exists("n", lhs))
